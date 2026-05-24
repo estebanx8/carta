@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Isabella</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rose:      #c05878;
+      --rose-soft: #e8a0b8;
+      --text:      #3a1e2c;
+      --muted:     #b890a0;
+      --paper:     #fffcfb;
+      --line:      rgba(220,180,200,.15);
+    }
+
+    html { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+
+    body {
+      background: #fef8f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── LOADER ── */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #fef8f9;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0;
+      transition: opacity .8s ease;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+
+    .load-phrase {
+      font-size: .78rem; font-weight: 300; font-style: italic;
+      color: var(--rose); letter-spacing: .06em;
+      margin-bottom: 1.4rem; height: 1.2rem;
+      text-align: center; padding: 0 2rem;
+      transition: opacity .3s ease;
+    }
+    .load-phrase.fade { opacity: 0; }
+
+    .bar-track {
+      width: 180px; height: 1px;
+      background: rgba(192,88,120,.15);
+    }
+    .bar-fill {
+      height: 100%; width: 0%;
+      background: var(--rose);
+      transition: width .12s linear;
+    }
+
+    /* ── SCENE ── */
+    #scene {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      padding: 5rem 1.5rem 5rem;
+    }
+
+    .label {
+      font-size: .65rem; font-weight: 400;
+      letter-spacing: .4em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 3rem;
+      opacity: 0; animation: up .8s ease forwards .1s;
+    }
+
+    @keyframes up {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PAPER ── */
+    .paper {
+      max-width: 560px; width: 100%;
+      background: var(--paper);
+      padding: 3.5rem 4rem;
+      position: relative; overflow: hidden;
+      box-shadow:
+        0 2px 4px rgba(176,64,96,.04),
+        0 12px 48px rgba(176,64,96,.08),
+        inset 0 0 0 1px rgba(240,188,208,.18);
+      opacity: 0; animation: up .9s ease forwards .25s;
+    }
+
+    /* ruled lines */
+    .paper::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 30px,
+        var(--line) 30px, var(--line) 31px
+      );
+    }
+
+    /* margin line */
+    .paper::after {
+      content: ''; position: absolute;
+      top: 0; bottom: 0; left: 4rem; width: 1px;
+      background: rgba(240,165,188,.12);
+    }
+
+    .divider {
+      font-size: .8rem; letter-spacing: .5em;
+      color: rgba(220,160,185,.5);
+      text-align: center;
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+    .divider-bottom {
+      font-size: .8rem; letter-spacing: .5em;
+      color: rgba(220,160,185,.5);
+      text-align: center;
+      margin-top: 1.8rem;
+      position: relative;
+    }
+
+    .letter {
+      font-size: .93rem; font-weight: 300;
+      line-height: 1.95; color: var(--text);
+      position: relative;
+    }
+    .letter p { margin-bottom: 1.05rem; }
+    .letter p:last-child { margin-bottom: 0; }
+
+    .letter .greeting {
+      font-weight: 400; color: var(--rose);
+    }
+    .letter blockquote {
+      margin: 1.4rem 0;
+      padding: .9rem 1.4rem;
+      border-left: 1.5px solid var(--rose-soft);
+      font-style: italic;
+      color: var(--rose);
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .letter .closing {
+      margin-top: 1.8rem;
+      font-style: italic; color: var(--rose);
+      font-weight: 300;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      #scene { padding: 4rem 1rem 4rem; }
+      .paper { padding: 2.5rem 2rem; }
+      .paper::after { left: 2rem; }
+      .letter { font-size: .875rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <p class="load-phrase" id="phrase">te amo</p>
+  <div class="bar-track">
+    <div class="bar-fill" id="bar"></div>
+  </div>
+</div>
+
+<!-- SCENE -->
+<div id="scene">
+  <p class="label">para Isabella</p>
+
+  <div class="paper">
+    <div class="divider">· · ♡ · ·</div>
+    <div class="letter">
+      <p class="greeting">Hola, amor, hoy pensé en ti.</p>
+      <p>No importa qué día leas esto, pensé en ti.</p>
+      <p>Siempre que veo una flor linda en la calle; cuando estoy pasando por una tienda de té; cuando veo algún peluche bonito; cuando sale una canción que sé que te gusta o simplemente cada vez que veo un gato lindo, pienso en ti.</p>
+      <p>Cuando no estamos juntos y paso por lugares que recorrimos, pienso en ese día y en las cosas divertidas que hicimos en ese lugar.</p>
+      <p>Sé que no te hacía carta hace un tiempo, quiero volver a retomar esto, me gusta hacerte cartas y me gusta compartir cosas contigo. Entonces, qué mejor que compartirte mi corazón por medio de letras; no sé en qué estado estemos mientras te doy esta carta, pero quiero que sepas que eres una persona que valoro mucho y que me gusta estar para ti en todo momento, así muchas veces no sepa qué hacer.</p>
+      <p>Pero quiero que sepas algo:</p>
+      <blockquote>cuando mi cuerpo sea huesos, de los restos de mi estómago volarán las mariposas que nacieron la primera vez que te vi.</blockquote>
+      <p class="closing">Te amo mucho, Isabella.</p>
+    </div>
+    <div class="divider-bottom">· · ♡ · ·</div>
+  </div>
+</div>
+
+<script>
+  const phrases = [
+    "te amo",
+    "pensando en ti mientras escribo...",
+    "preparando tu carta...",
+    "cada palabra con cariño...",
+    "para ti, siempre"
+  ];
+
+  let idx = 0, pct = 0;
+  const phraseEl = document.getElementById('phrase');
+  const barEl    = document.getElementById('bar');
+  const loaderEl = document.getElementById('loader');
+
+  const cyclePhrase = setInterval(() => {
+    phraseEl.classList.add('fade');
+    setTimeout(() => {
+      idx = (idx + 1) % phrases.length;
+      phraseEl.textContent = phrases[idx];
+      phraseEl.classList.remove('fade');
+    }, 300);
+  }, 950);
+
+  const timer = setInterval(() => {
+    pct += Math.random() * 2.4 + .8;
+    if (pct >= 100) {
+      pct = 100;
+      barEl.style.width = '100%';
+      clearInterval(timer);
+      clearInterval(cyclePhrase);
+      setTimeout(() => {
+        loaderEl.classList.add('hidden');
+        setTimeout(() => loaderEl.style.display = 'none', 850);
+      }, 400);
+    } else {
+      barEl.style.width = pct + '%';
+    }
+  }, 60);
+</script>
+</body>
+</html>
